@@ -7,7 +7,6 @@ export const AXIOS_INSTANCE = Axios.create({
 
 AXIOS_INSTANCE.interceptors.request.use((req) => {
   const { userId } = useUserStore.getState();
-  console.log(`Attaching x-user-id ${userId},`);
   if (userId) {
     req.headers["x-user-id"] = userId;
   }
