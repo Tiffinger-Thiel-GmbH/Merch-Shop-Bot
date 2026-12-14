@@ -22,7 +22,6 @@
     "full": "Bot for ordering Tiffinger & Thiel Merch"
   },
   "accentColor": "#FFFFFF",
-  "supportsChannelFeatures": "tier1",
   "bots": [
     {
       "botId": "${{BOT_ID}}",
@@ -99,6 +98,42 @@
       ]
     }
   ],
+  "validDomains": ["${{SECRET_BOT_URL_AZURE}}"],
   "permissions": ["identity", "messageTeamMembers"],
-  "validDomains": ["${{SECRET_BOT_URL_AZURE}}"]
+  "defaultGroupCapability": {
+    "team": "bot",
+    "groupchat": "bot",
+    "meetings": "bot"
+  },
+  "configurableProperties": [
+    "name",
+    "shortDescription",
+    "longDescription",
+    "smallImageUrl",
+    "largeImageUrl",
+    "accentColor",
+    "developerUrl",
+    "privacyUrl",
+    "termsOfUseUrl"
+  ],
+  "defaultBlockUntilAdminAction": true,
+  "authorization": {
+    "permissions": {
+      "resourceSpecific": [
+        { "name": "ChatMessage.Send.Chat", "type": "Application" },
+        { "name": "ChatMessage.Read.Chat", "type": "Application" },
+        { "name": "ChatMessageReadReceipt.Read.Chat", "type": "Application" },
+        { "name": "ChatMember.Read.Chat", "type": "Application" },
+        {
+          "name": "TeamSettings.ReadWrite.Group",
+          "type": "Application"
+        }
+      ]
+    }
+  },
+  "webApplicationInfo": {
+    "id": "${{BOT_ID}}",
+    "resource": "${{SECRET_BOT_URL_AZURE}}"
+  },
+  "supportsChannelFeatures": "tier1"
 }
