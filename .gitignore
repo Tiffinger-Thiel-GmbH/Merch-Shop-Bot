@@ -1,6 +1,6 @@
 # TeamsFx files
-.env.prod
-.env.dev
+env/.env.*.user
+env/.env.local
 .localConfigs
 .localConfigs.playground
 .notification.localstore.json
@@ -12,7 +12,7 @@ appPackage/build
 node_modules/
 
 # misc
-.env
+.env.prod
 .deployment
 .DS_Store
 
